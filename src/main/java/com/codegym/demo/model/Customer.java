@@ -1,24 +1,34 @@
+
 package com.codegym.demo.model;
 
-public class User {
-    private int id ;
-    private String name ;
-    private String email ;
-    private String address ;
+import javax.persistence.*;
 
-    public User(int id, String name, String email, String address) {
+@Entity
+@Table(name = "customer")
+public class Customer {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String email;
+    private String address;
+
+    public Customer() {
+    }
+
+    public Customer(Long id, String name, String email, String address) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.address = address;
     }
-    public User() {}
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -45,14 +55,5 @@ public class User {
     public void setAddress(String address) {
         this.address = address;
     }
-
-    @Override
-    public String toString() {
-        return "User{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                ", email='" + email + '\'' +
-                ", address='" + address + '\'' +
-                '}';
-    }
 }
+
